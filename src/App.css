@@ -56,13 +56,15 @@
 
 .header-nav-link {
   font-weight: var(--fw-medium);
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   position: relative;
-  transition: color var(--transition-fast);
+  transition: color var(--transition-base), transform var(--transition-fast);
+  display: inline-block;
 }
 
 .header-nav-link:hover {
-  color: var(--color-primary);
+  color: var(--color-accent);
+  transform: translateY(-1px);
 }
 
 .header-nav-link::after {
@@ -82,12 +84,22 @@
 
 .header-cta {
   display: none;
+  transition: transform var(--transition-spring), box-shadow var(--transition-base), background-color var(--transition-base);
 }
 
 @media (min-width: 768px) {
   .header-cta {
     display: inline-flex;
   }
+}
+
+.header-cta:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: var(--shadow-md);
+}
+
+.header-cta:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .header-mobile-toggle {
